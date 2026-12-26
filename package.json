@@ -1,6 +1,6 @@
 {
   "name": "@agntn/shops",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "description": "Read products, prices and categories from WooCommerce and Shopify",
   "homepage": "https://github.com/agntn/shops#readme",
   "bugs": "https://github.com/agntn/shops/issues",
