@@ -2,6 +2,7 @@ import { sanitizeLine, type ToolResult } from "@agntn/tools";
 import {
   create,
   describeProviders,
+  InvalidResponseError,
   type Category,
   type ListOptions,
   type Page,
@@ -32,7 +33,7 @@ export interface ProductResult {
  */
 function checkSize(details: unknown, hint: string): void {
   if (JSON.stringify(details).length > 128_000)
-    throw new RangeError(`Shop data exceeds the tool's output limit. ${hint}`);
+    throw new InvalidResponseError(`Shop data exceeds the tool's output limit. ${hint}`);
 }
 
 /**

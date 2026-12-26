@@ -81,6 +81,31 @@ function run(...args: readonly string[]) {
   });
 }
 
+it("reports an oversized shop page without a stack trace or partial JSON", () => {
+  const oversized = `data:text/javascript,${encodeURIComponent(
+    'globalThis.fetch = async () => Response.json([{ id: 8, slug: "tea", name: "x".repeat(130_000) }]);',
+  )}`;
+  const result = spawnSync(
+    process.execPath,
+    [
+      "--import",
+      oversized,
+      "src/cli.ts",
+      "categories",
+      "https://shop.example/",
+      "--provider",
+      "woocommerce",
+      "--json",
+    ],
+    { encoding: "utf8", timeout: 10_000 },
+  );
+  expect(result).toMatchObject({
+    status: 1,
+    stdout: "",
+    stderr: "Shop data exceeds the tool's output limit. Request fewer items per page.\n",
+  });
+});
+
 it("prints machine-readable discovery and keeps usage errors off stdout", () => {
   const catalog = run("providers", "--json");
   expect(catalog.status).toBe(0);

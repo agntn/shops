@@ -117,6 +117,7 @@ describe("response handling", () => {
 
   it("bounds decoded bytes even if content-length is missing", async () => {
     const chunk = new Uint8Array(1024 * 1024);
+    let remaining = 10;
     const cancelled = vi.fn();
     vi.stubGlobal(
       "fetch",
@@ -124,6 +125,11 @@ describe("response handling", () => {
         new Response(
           new ReadableStream<Uint8Array>({
             pull(controller) {
+              if (remaining === 0) {
+                controller.close();
+                return;
+              }
+              remaining -= 1;
               controller.enqueue(chunk);
             },
             cancel: cancelled,
